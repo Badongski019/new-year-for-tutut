@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tutut 2027">
+  <meta name="description" content="Happy New Year 2027, Tutut — made with love.">
+  <title>For Tutut // 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 3D Perspective Fireworks & Starfield Canvas -->
+  <canvas id="scene3d" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Background Audio Element (Place 'about-you.mp3' in assets/music/) -->
+  <audio id="bgMusic" loop playsinline preload="auto">
+    <source src="assets/music/about-you.mp3" type="audio/mpeg">
+    <source src="assets/music/about-you.m4a" type="audio/mp4">
+    <source src="assets/music/about-you.ogg" type="audio/ogg">
+  </audio>
+
+  <!-- Top Bar (iPhone 11 Notch-Safe) -->
+  <header class="topbar">
+    <div class="music-pill" id="musicPill">
+      <button class="music-btn" id="musicToggle" type="button" aria-label="Play or pause background music" aria-pressed="false">
+        <span class="eq-bars" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span class="music-meta">
+          <span class="music-title">About You</span>
+          <span class="music-artist">The 1975</span>
+        </span>
+        <span class="music-state" id="musicState">PLAY</span>
+      </button>
+    </div>
+
+    <button class="lock-btn" id="lockBtn" type="button" hidden aria-label="Lock greeting">
+      <span>Lock</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+    </button>
+  </header>
+
+  <!-- MAIN STAGE -->
+  <main class="stage">
+    <!-- PASSCODE LOCK SCREEN -->
+    <section class="lock-screen" id="lockScreen" aria-labelledby="lockTitle">
+      <div class="lock-card" id="lockCard">
+        <div class="lock-badge">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span>PARA KAY TUTUT ♡</span>
+        </div>
+
+        <h1 class="lock-title" id="lockTitle">Uy Tutut,<br><em>passcode muna.</em></h1>
+        <p class="lock-subtitle">May New Year surprise ako for you, love. Enter the 4-digit code para mabuksan.</p>
+
+        <div class="pin-dots" id="pinDots" aria-label="Passcode digits">
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <p class="pin-feedback" id="pinFeedback" role="status" aria-live="polite">Hint: Bagong taon (2027)</p>
+
+        <div class="keypad" role="group" aria-label="Passcode keypad">
+          <button type="button" class="key" data-key="1">1</button>
+          <button type="button" class="key" data-key="2">2</button>
+          <button type="button" class="key" data-key="3">3</button>
+          <button type="button" class="key" data-key="4">4</button>
+          <button type="button" class="key" data-key="5">5</button>
+          <button type="button" class="key" data-key="6">6</button>
+          <button type="button" class="key" data-key="7">7</button>
+          <button type="button" class="key" data-key="8">8</button>
+          <button type="button" class="key" data-key="9">9</button>
+          <button type="button" class="key key-action" data-action="clear" aria-label="Clear passcode">CLR</button>
+          <button type="button" class="key" data-key="0">0</button>
+          <button type="button" class="key key-action" data-action="back" aria-label="Backspace">⌫</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNLOCKED IPHONE 11 EXPERIENCE -->
+    <section class="greeting-screen" id="greetingScreen" hidden aria-labelledby="greetingTitle">
+      <!-- TAB 1: 3D CARD & LETTER FOR TUTUT -->
+      <div class="tab-panel is-active" id="panelCard" role="tabpanel">
+        <div class="card-scene" id="cardScene">
+          <div class="card-3d" id="card3d">
+            <!-- FRONT FACE -->
+            <article class="card-face card-front">
+              <div class="card-glare" aria-hidden="true"></div>
+              <div class="card-header">
+                <span class="mono-tag">FOR MY BELOVED TUTUT</span>
+                <span class="mono-tag tag-warm" id="nyeClock">2027 NYE</span>
+              </div>
+
+              <div class="front-hero">
+                <p class="eyebrow">Goodbye 2026, hello</p>
+                <h2 class="display-year" id="greetingTitle">2027<span class="accent">.</span></h2>
+                <p class="taglish-lead">
+                  Happy New Year, Tutut! Another year na kasama kita, at ikaw pa rin ang paborito kong plot twist.
+                </p>
+              </div>
+
+              <div class="card-footer">
+                <button class="btn-primary" id="flipToBack" type="button">
+                  Basahin yung letter <span>↻</span>
+                </button>
+                <button class="btn-ghost" id="launchFirework" type="button">
+                  Paputok ✦
+                </button>
+              </div>
+            </article>
+
+            <!-- BACK FACE: LETTER FOR TUTUT -->
+            <article class="card-face card-back">
+              <div class="card-glare" aria-hidden="true"></div>
+              <div class="card-header">
+                <span class="mono-tag">LETTER FOR TUTUT</span>
+                <button class="btn-flip-small" id="flipToFront" type="button" aria-label="Flip back to front">
+                  ↻ Front
+                </button>
+              </div>
+
+              <div class="letter-body">
+                <p class="letter-salutation">My beloved Tutut,</p>
+                <p>
+                  Happy New Year, love! Thank you kasi nag-stay ka at pinili mo pa rin ako ngayong 2026—kahit sa mga araw na pagod tayo, busy, o may mga tampuhan.
+                </p>
+                <p>
+                  This 2027, gusto ko lang malaman mo na super grateful ako sa'yo. Sana mas marami pa tayong tawa, food trips, at peaceful days together. Mahal kita palagi, Tutut.
+                </p>
+              </div>
+
+              <div class="wish-box">
+                <div class="wish-header">
+                  <span class="mono-tag">2027 WISH FOR US</span>
+                  <button class="btn-wish" id="nextWishBtn" type="button">Isa pa ✦</button>
+                </div>
+                <p class="wish-text" id="wishText">“More late-night food trips and zero stress with you this 2027.”</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <p class="stage-hint">Swipe/drag card for 3D tilt • Tap background for fireworks</p>
+      </div>
+
+      <!-- TAB 2: TAPPABLE NOTES FOR TUTUT -->
+      <div class="tab-panel" id="panelNotes" role="tabpanel" hidden>
+        <div class="panel-sheet">
+          <div class="sheet-head">
+            <div>
+              <span class="mono-tag tag-warm">TAP TO REVEAL</span>
+              <h2 class="sheet-title">Little things about <em>you</em></h2>
+            </div>
+            <span class="counter-badge" id="notesCount">0 / 4</span>
+          </div>
+          <p class="sheet-sub">Pindutin mo bawat card, Tutut. May nakatagong note sa loob.</p>
+
+          <div class="notes-grid" id="notesGrid">
+            <!-- Populated by js/main.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: INTERACTIVE KISSES + CLAIMABLE 2027 COUPONS -->
+      <div class="tab-panel" id="panelGifts" role="tabpanel" hidden>
+        <div class="panel-sheet">
+          <div class="sheet-head">
+            <div>
+              <span class="mono-tag tag-warm">2027 COUPONS</span>
+              <h2 class="sheet-title">Para sa'yo, <em>Tutut</em></h2>
+            </div>
+            <button class="kiss-btn" id="kissBtn" type="button">
+              <span>♡</span>
+              <span id="kissCount">0</span>
+            </button>
+          </div>
+          <p class="sheet-sub">Tap to claim your 2027 passes (screenshot mo na lang pang-redeem!).</p>
+
+          <div class="coupons-list" id="couponsList">
+            <!-- Populated by js/main.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- IPHONE 11 BOTTOM DOCK (Visible after unlock) -->
+  <nav class="bottom-dock" id="bottomDock" hidden aria-label="Greeting sections">
+    <button type="button" class="dock-btn is-active" data-tab="panelCard">
+      <span class="dock-icon" aria-hidden="true">✦</span>
+      <span>2027 Card</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="panelNotes">
+      <span class="dock-icon" aria-hidden="true">✎</span>
+      <span>For Tutut</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="panelGifts">
+      <span class="dock-icon" aria-hidden="true">♡</span>
+      <span>Coupons</span>
+    </button>
+  </nav>
+
+  <script src="js/fireworks3d.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
